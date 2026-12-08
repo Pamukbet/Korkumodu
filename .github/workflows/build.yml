@@ -1,0 +1,20 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
+      - name: Gradle 4.9 kur ve derle
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-4.9-bin.zip
+          unzip -q gradle-4.9-bin.zip
+          ./gradle-4.9/bin/gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: korkumodu
+          path: build/libs/*.jar

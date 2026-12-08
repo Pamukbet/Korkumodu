@@ -1,0 +1,8 @@
+[{
+  "modid": "korkumodu",
+  "name": "Korku Modu",
+  "description": "2 kisilik korku modu",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "authorList": ["knk"]
+}]
